@@ -125,7 +125,7 @@
     margin: 16px 0;
   }
   .final-comment {
-    font-size: 22px;
+    font-size: 22px;мама
     color: #374151;
     margin-bottom: 30px;
     line-height: 1.5;
@@ -333,10 +333,10 @@ function showFinal() {
 
   let comment = '';
   const pct = score / total;
-  if (pct === 1) comment = 'Идеально! Ты знаешь маму как свои пять пальцев. Она точно тобой гордится 💖';
-  else if (pct >= 0.8) comment = 'Отличный результат! Почти всё угадал(а) — мама будет впечатлена.';
-  else if (pct >= 0.5) comment = 'Неплохо! Но есть куда расти — расспроси маму о её любимых вещах 😉';
-  else comment = 'Ну, главное — ты пришёл(ла) на праздник! А маму стоит узнать поближе 🙂';
+  if (pct === 1) comment = 'Идеально! Ты знаешь именницу как свои пять пальцев. Она точно тобой гордится 💖';
+  else if (pct >= 0.8) comment = 'Отличный результат! Почти всё угадал(а)';
+  else if (pct >= 0.5) comment = 'Неплохо! Но есть куда расти 😉';
+  else comment = 'Ну, главное — ты пришёл(ла) на праздник! 🙂';
 
   document.getElementById('final-comment').textContent = comment;
 
