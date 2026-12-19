@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Викторина: Насколько ты знаешь именинницу»?</title>
+<title>Викторина: Насколько ты знаешь именинницу?</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -24,159 +24,64 @@
     max-width: 720px;
     width: 100%;
   }
-  h1 {
-    font-size: 32px;
-    text-align: center;
-    color: #be185d;
-    margin-bottom: 8px;
-  }
-  .subtitle {
-    text-align: center;
-    color: #6b7280;
-    font-size: 18px;
-    margin-bottom: 30px;
-  }
-  .progress {
-    text-align: center;
-    font-size: 18px;
-    color: #9d174d;
-    margin-bottom: 20px;
-    font-weight: 600;
-  }
-  .question {
-    font-size: 26px;
-    font-weight: 600;
-    text-align: center;
-    margin-bottom: 30px;
-    line-height: 1.4;
-    min-height: 70px;
-  }
-  .answers {
-    display: grid;
-    gap: 14px;
-  }
+  h1 { font-size: 32px; text-align: center; color: #be185d; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #6b7280; font-size: 18px; margin-bottom: 30px; }
+  .progress { text-align: center; font-size: 18px; color: #9d174d; margin-bottom: 20px; font-weight: 600; }
+  .question { font-size: 26px; font-weight: 600; text-align: center; margin-bottom: 30px; line-height: 1.4; min-height: 70px; }
+  .answers { display: grid; gap: 14px; }
   .answer-btn {
-    font-size: 20px;
-    padding: 18px 24px;
-    border: 2px solid #f9a8d4;
-    background: #fff;
-    border-radius: 14px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    text-align: left;
-    color: #1f2937;
-    font-family: inherit;
+    font-size: 20px; padding: 18px 24px; border: 2px solid #f9a8d4; background: #fff;
+    border-radius: 14px; cursor: pointer; transition: all 0.15s ease; text-align: left;
+    color: #1f2937; font-family: inherit;
   }
-  .answer-btn:hover:not(:disabled) {
-    background: #fdf2f8;
-    border-color: #db2777;
-    transform: translateY(-2px);
-  }
+  .answer-btn:hover:not(:disabled) { background: #fdf2f8; border-color: #db2777; transform: translateY(-2px); }
   .answer-btn:disabled { cursor: default; }
-  .answer-btn.correct {
-    background: #dcfce7;
-    border-color: #16a34a;
-    color: #166534;
-    font-weight: 700;
-  }
-  .answer-btn.wrong {
-    background: #fee2e2;
-    border-color: #dc2626;
-    color: #991b1b;
-  }
-  .feedback {
-    text-align: center;
-    font-size: 20px;
-    margin-top: 22px;
-    min-height: 30px;
-    font-weight: 600;
-  }
+  .answer-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 700; }
+  .answer-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .feedback { text-align: center; font-size: 20px; margin-top: 22px; min-height: 30px; font-weight: 600; }
   .feedback.good { color: #16a34a; }
   .feedback.bad { color: #dc2626; }
   .next-btn {
-    display: block;
-    margin: 24px auto 0;
-    font-size: 20px;
-    padding: 16px 48px;
-    background: #db2777;
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
-    transition: background 0.15s;
+    display: block; margin: 24px auto 0; font-size: 20px; padding: 16px 48px;
+    background: #db2777; color: #fff; border: none; border-radius: 14px;
+    cursor: pointer; font-family: inherit; font-weight: 600; transition: background 0.15s;
   }
   .next-btn:hover { background: #be185d; }
   .next-btn:disabled { background: #f3f4f6; color: #9ca3af; cursor: default; }
   .hidden { display: none; }
-  .final {
-    text-align: center;
+  .final { text-align: center; }
+  .final h2 { font-size: 34px; color: #be185d; margin-bottom: 16px; }
+  .score-big { font-size: 64px; font-weight: 800; color: #db2777; margin: 16px 0; }
+  .final-comment { font-size: 22px; color: #374151; margin-bottom: 30px; line-height: 1.5; }
+  .restart-btn, .board-btn {
+    font-size: 18px; padding: 14px 36px; background: #fff; color: #db2777;
+    border: 2px solid #db2777; border-radius: 14px; cursor: pointer;
+    font-family: inherit; font-weight: 600; margin: 6px;
   }
-  .final h2 {
-    font-size: 34px;
-    color: #be185d;
-    margin-bottom: 16px;
+  .restart-btn:hover, .board-btn:hover { background: #fdf2f8; }
+  .board-btn { background: #db2777; color: #fff; }
+  .board-btn:hover { background: #be185d; }
+  .board-list { margin-top: 20px; text-align: left; }
+  .board-row {
+    display: flex; justify-content: space-between; padding: 12px 16px;
+    border-bottom: 1px solid #fce7f3; font-size: 20px;
   }
-  .score-big {
-    font-size: 64px;
-    font-weight: 800;
-    color: #db2777;
-    margin: 16px 0;
-  }
-  .final-comment {
-    font-size: 22px;мама
-    color: #374151;
-    margin-bottom: 30px;
-    line-height: 1.5;
-  }
-  .restart-btn {
-    font-size: 18px;
-    padding: 14px 36px;
-    background: #fff;
-    color: #db2777;
-    border: 2px solid #db2777;
-    border-radius: 14px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
-  }
-  .restart-btn:hover { background: #fdf2f8; }
+  .board-row .place { font-weight: 700; color: #9d174d; width: 40px; }
+  .board-row .name { flex: 1; margin-left: 10px; }
+  .board-row .pts { font-weight: 700; color: #db2777; }
   .start-screen input {
-    font-size: 22px;
-    padding: 16px 20px;
-    border: 2px solid #f9a8d4;
-    border-radius: 14px;
-    width: 100%;
-    margin-bottom: 20px;
-    font-family: inherit;
-    text-align: center;
+    font-size: 22px; padding: 16px 20px; border: 2px solid #f9a8d4;
+    border-radius: 14px; width: 100%; margin-bottom: 20px; font-family: inherit; text-align: center;
   }
-  .start-screen input:focus {
-    outline: none;
-    border-color: #db2777;
-  }
+  .start-screen input:focus { outline: none; border-color: #db2777; }
   .start-btn {
-    display: block;
-    margin: 0 auto;
-    font-size: 22px;
-    padding: 18px 60px;
-    background: #db2777;
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    cursor: pointer;
-    font-family: inherit;
-    font-weight: 600;
+    display: block; margin: 0 auto; font-size: 22px; padding: 18px 60px;
+    background: #db2777; color: #fff; border: none; border-radius: 14px;
+    cursor: pointer; font-family: inherit; font-weight: 600;
   }
   .start-btn:hover { background: #be185d; }
   .start-btn:disabled { background: #f3f4f6; color: #9ca3af; cursor: default; }
-  .start-hint {
-    text-align: center;
-    color: #9ca3af;
-    font-size: 16px;
-    margin-top: 14px;
-  }
+  .start-hint { text-align: center; color: #9ca3af; font-size: 16px; margin-top: 14px; }
   @media (max-width: 600px) {
     .card { padding: 24px; }
     h1 { font-size: 26px; }
@@ -208,38 +113,53 @@
     <h2>🎉 Результат</h2>
     <div class="score-big" id="final-score"></div>
     <div class="final-comment" id="final-comment"></div>
-    <button class="restart-btn" onclick="restart()">Пройти ещё раз</button>
+    <div>
+      <button class="board-btn" onclick="showBoard()">🏆 Табло лидеров</button>
+      <button class="restart-btn" onclick="restart()">Пройти ещё раз</button>
+    </div>
+  </div>
+
+  <div id="board-screen" class="final hidden">
+    <h2>🏆 Табло лидеров</h2>
+    <div id="board-list" class="board-list"></div>
+    <button class="restart-btn" onclick="backToFinal()" style="margin-top:20px;">← Назад</button>
   </div>
 
 </div>
 
 <script>
+// ============================================================
+//  НАСТРОЙКИ — ЗАПОЛНИ GIST_ID и GIST_TOKEN
+// ============================================================
+const GIST_ID = 'ВСТАВЬ_ID_GISTA';
+const GIST_TOKEN = 'ВСТАВЬ_ТОКЕН_GITHUB';
+
 const TELEGRAM_BOT_TOKEN = '7881799800:AAHKMlXp97ulYsPU4x7iVNkdSGRTY1usFfc';
 const TELEGRAM_CHAT_ID = '-1002753283159';
 
 const QUESTIONS = [
   { q: "В каком году родилась именинница?", a: ["1968", "1972", "1975", "1971"], correct: 1 },
-  { q: "Какое любимое блюдо ?", a: ["Оливье", "Запечёная рыба", "Борщ", "Шашлык"], correct: 1 },
-  { q: "Когда именинница познакоилась с будущем мужем ?", a: ["1 сентября 1989", "15 марта 1899", "16 июля 2000", "18 августа 2002"], correct: 0 },
+  { q: "Какое любимое блюдо?", a: ["Оливье", "Запечённая рыба", "Борщ", "Шашлык"], correct: 1 },
+  { q: "Когда именинница познакомилась с будущим мужем?", a: ["1 сентября 1989", "15 марта 1989", "16 июля 2000", "18 августа 2002"], correct: 0 },
   { q: "Любимая песня?", a: ["«Миллион алых роз»", "«Всё идёт по плану»", "«Белые розы»", "«Всё нормально у хулигана»"], correct: 3 },
   { q: "Любимый фильм?", a: ["«Ирония судьбы»", "«Служебный роман»", "«Карнавал»", "«Любовь и голуби»"], correct: 2 },
-  { q: "Любимые домашние цветы", a: ["Розы", "Орфидеи", "Пионы", "Хризантемы"], correct: 1 },
-  { q: "Любимые садовые цветы", a: ["Пионы", "Гартензии", "Ромашки", "Розы"], correct: 3 },
+  { q: "Любимые домашние цветы?", a: ["Розы", "Орхидеи", "Пионы", "Хризантемы"], correct: 1 },
+  { q: "Любимые садовые цветы?", a: ["Пионы", "Гортензии", "Ромашки", "Розы"], correct: 3 },
   { q: "Любимое время года?", a: ["Весна", "Лето", "Осень", "Зима"], correct: 1 },
   { q: "Любимая фраза?", a: ["«Всё будет хорошо»", "«Я же говорила»", "«Всё зависит от нас самих»", "«Да как так-то»"], correct: 2 },
-  { q: "Любимый безалкагольный напиток?", a: ["Чай", "Кефир", "Ряженка", "Кофе"], correct: 2 },
-  { q: "Любимый алкагольный напиток?", a: ["Вино сухое красное", "Шампанское", "Виски", "Водка"], correct: 0 },
-  { q: "Какое мамино хобби?", a: ["Валяние", "Садоводство", "Вязание", "Чтение"], correct: 0 },
-  { q: "Как звали домашнего питомица из детства?", a: ["Мурка", "Шурка", "Шарик", "Рекс"], correct: 1 },
+  { q: "Любимый безалкогольный напиток?", a: ["Чай", "Кефир", "Ряженка", "Кофе"], correct: 2 },
+  { q: "Любимый алкогольный напиток?", a: ["Вино сухое красное", "Шампанское", "Виски", "Водка"], correct: 0 },
+  { q: "Какое хобби у именинницы?", a: ["Валяние", "Садоводство", "Вязание", "Чтение"], correct: 0 },
+  { q: "Как звали домашнего питомца из детства?", a: ["Мурка", "Шурка", "Шарик", "Рекс"], correct: 1 },
   { q: "Любимый цвет?", a: ["Красный", "Малиновый", "Бордовый", "Розовый"], correct: 1 },
   { q: "В каком городе родилась именинница?", a: ["Москва", "Троицк", "Дубна", "Новосибирск"], correct: 2 },
-  { q: "Какое мамино любимое время суток?", a: ["Утро", "День", "Вечер", "Ночь"], correct: 2 },
+  { q: "Любимое время суток?", a: ["Утро", "День", "Вечер", "Ночь"], correct: 2 },
   { q: "Любимый десерт из детства?", a: ["Торт «Наполеон»", "Пирожное «Картошка»", "Медовик", "Тирамису"], correct: 0 },
   { q: "Любимый десерт сейчас?", a: ["Тирамису", "Безе", "Медовик", "Чизкейк"], correct: 3 },
-  { q: "Что мама всегда берёт с собой в отпуск?", a: ["Книгу", "Фотоаппарат", "Плед", "Аптечку"], correct: 3 },
-  { q: "Какое мамино любимое ТВ-шоу?", a: ["«Поле чудес»", "«Что? Где? Когда?»", "«Пусть говорят»", "«Голос»"], correct: 3 },
-  { q: "Какой у мамы знак зодиака?", a: ["Дева", "Рак", "Весы", "Стрелец"], correct: 3 },
-  { q: "Что мама больше всего любит делать на выходных?", a: ["Готовить", "Гулять в парке", "Проводить время с семьёй", "Планировать поход в горы"], correct: 2 }
+  { q: "Что именинница всегда берёт с собой в отпуск?", a: ["Книгу", "Фотоаппарат", "Плед", "Аптечку"], correct: 3 },
+  { q: "Любимое ТВ-шоу?", a: ["«Поле чудес»", "«Что? Где? Когда?»", "«Пусть говорят»", "«Голос»"], correct: 3 },
+  { q: "Какой знак зодиака у именинницы?", a: ["Дева", "Рак", "Весы", "Стрелец"], correct: 3 },
+  { q: "Что именинница больше всего любит делать на выходных?", a: ["Готовить", "Гулять в парке", "Проводить время с семьёй", "Планировать поход в горы"], correct: 2 }
 ];
 
 let current = 0;
@@ -250,6 +170,7 @@ let wrongAnswers = [];
 const startScreen = document.getElementById('start-screen');
 const quizScreen = document.getElementById('quiz-screen');
 const finalScreen = document.getElementById('final-screen');
+const boardScreen = document.getElementById('board-screen');
 const nicknameInput = document.getElementById('nickname');
 const startBtn = document.getElementById('start-btn');
 const progressEl = document.getElementById('progress');
@@ -261,11 +182,9 @@ const nextBtn = document.getElementById('next-btn');
 nicknameInput.addEventListener('input', () => {
   startBtn.disabled = nicknameInput.value.trim().length < 2;
 });
-
 nicknameInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !startBtn.disabled) startBtn.click();
 });
-
 startBtn.onclick = () => {
   playerName = nicknameInput.value.trim();
   startScreen.classList.add('hidden');
@@ -281,7 +200,6 @@ function renderQuestion() {
   feedbackEl.className = 'feedback';
   nextBtn.disabled = true;
   nextBtn.textContent = current === QUESTIONS.length - 1 ? 'Показать результат' : 'Далее →';
-
   answersEl.innerHTML = '';
   q.a.forEach((text, idx) => {
     const btn = document.createElement('button');
@@ -296,7 +214,6 @@ function selectAnswer(idx, btn) {
   const q = QUESTIONS[current];
   const allBtns = answersEl.querySelectorAll('.answer-btn');
   allBtns.forEach(b => b.disabled = true);
-
   if (idx === q.correct) {
     score++;
     btn.classList.add('correct');
@@ -307,22 +224,15 @@ function selectAnswer(idx, btn) {
     allBtns[q.correct].classList.add('correct');
     feedbackEl.textContent = '❌ Не угадал(а)';
     feedbackEl.className = 'feedback bad';
-    wrongAnswers.push({
-      question: q.q,
-      userAnswer: q.a[idx],
-      correctAnswer: q.a[q.correct]
-    });
+    wrongAnswers.push({ question: q.q, userAnswer: q.a[idx], correctAnswer: q.a[q.correct] });
   }
   nextBtn.disabled = false;
 }
 
 nextBtn.onclick = () => {
   current++;
-  if (current < QUESTIONS.length) {
-    renderQuestion();
-  } else {
-    showFinal();
-  }
+  if (current < QUESTIONS.length) renderQuestion();
+  else showFinal();
 };
 
 function showFinal() {
@@ -330,22 +240,48 @@ function showFinal() {
   finalScreen.classList.remove('hidden');
   const total = QUESTIONS.length;
   document.getElementById('final-score').textContent = `${score} / ${total}`;
-
   let comment = '';
   const pct = score / total;
-  if (pct === 1) comment = 'Идеально! Ты знаешь именницу как свои пять пальцев. Она точно тобой гордится 💖';
+  if (pct === 1) comment = 'Идеально! Ты знаешь именинницу как свои пять пальцев. Она точно тобой гордится 💖';
   else if (pct >= 0.8) comment = 'Отличный результат! Почти всё угадал(а)';
   else if (pct >= 0.5) comment = 'Неплохо! Но есть куда расти 😉';
   else comment = 'Ну, главное — ты пришёл(ла) на праздник! 🙂';
-
   document.getElementById('final-comment').textContent = comment;
 
+  saveToGist(playerName, score, total);
   sendToTelegram(playerName, score, total, wrongAnswers);
+}
+
+function saveToGist(name, score, total) {
+  if (GIST_ID.startsWith('ВСТАВЬ') || GIST_TOKEN.startsWith('ВСТАВЬ')) {
+    console.warn('Gist не настроен — пропускаю');
+    return;
+  }
+  fetch(`https://api.github.com/gists/${GIST_ID}`, {
+    headers: { Authorization: `token ${GIST_TOKEN}` }
+  })
+  .then(r => r.json())
+  .then(gist => {
+    const content = gist.files['scores.json'].content;
+    let scores = [];
+    try { scores = JSON.parse(content); } catch(e) { scores = []; }
+    scores.push({ name, score, total, time: new Date().toISOString() });
+    return fetch(`https://api.github.com/gists/${GIST_ID}`, {
+      method: 'PATCH',
+      headers: {
+        Authorization: `token ${GIST_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        files: { 'scores.json': { content: JSON.stringify(scores, null, 2) } }
+      })
+    });
+  })
+  .catch(err => console.error('Ошибка записи в Gist:', err));
 }
 
 function sendToTelegram(name, score, total, wrongs) {
   let text = `🎂 Викторина ко дню рождения\n👤 Игрок: ${name}\n🏆 Результат: ${score} из ${total}\n❌ Ошибок: ${wrongs.length}`;
-
   if (wrongs.length > 0) {
     text += `\n\n📋 Неверные ответы:`;
     wrongs.forEach((w, i) => {
@@ -354,7 +290,6 @@ function sendToTelegram(name, score, total, wrongs) {
   } else {
     text += `\n\n🌟 Ни одной ошибки!`;
   }
-
   const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
   fetch(url, {
     method: 'POST',
@@ -365,11 +300,55 @@ function sendToTelegram(name, score, total, wrongs) {
   }).catch(err => console.error('Ошибка отправки в Telegram:', err));
 }
 
+function showBoard() {
+  finalScreen.classList.add('hidden');
+  boardScreen.classList.remove('hidden');
+  const listEl = document.getElementById('board-list');
+  listEl.innerHTML = '<p style="text-align:center;color:#9ca3af;">Загружаю...</p>';
+
+  if (GIST_ID.startsWith('ВСТАВЬ')) {
+    listEl.innerHTML = '<p style="text-align:center;color:#dc2626;">Gist не настроен</p>';
+    return;
+  }
+
+  fetch(`https://api.github.com/gists/${GIST_ID}`, {
+    headers: { Authorization: `token ${GIST_TOKEN}` }
+  })
+  .then(r => r.json())
+  .then(gist => {
+    const content = gist.files['scores.json'].content;
+    let scores = [];
+    try { scores = JSON.parse(content); } catch(e) { scores = []; }
+    scores.sort((a, b) => b.score - a.score);
+    if (scores.length === 0) {
+      listEl.innerHTML = '<p style="text-align:center;color:#9ca3af;">Пока никто не прошёл</p>';
+      return;
+    }
+    listEl.innerHTML = '';
+    scores.slice(0, 20).forEach((s, i) => {
+      const row = document.createElement('div');
+      row.className = 'board-row';
+      row.innerHTML = `<span class="place">${i + 1}.</span><span class="name">${s.name}</span><span class="pts">${s.score}/${s.total}</span>`;
+      listEl.appendChild(row);
+    });
+  })
+  .catch(err => {
+    listEl.innerHTML = '<p style="text-align:center;color:#dc2626;">Ошибка загрузки табло</p>';
+    console.error(err);
+  });
+}
+
+function backToFinal() {
+  boardScreen.classList.add('hidden');
+  finalScreen.classList.remove('hidden');
+}
+
 function restart() {
   current = 0;
   score = 0;
   wrongAnswers = [];
   finalScreen.classList.add('hidden');
+  boardScreen.classList.add('hidden');
   startScreen.classList.remove('hidden');
   nicknameInput.value = '';
   startBtn.disabled = true;
